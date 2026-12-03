@@ -502,6 +502,28 @@ body::before {
 .baccarat-player { color:#2588ff !important; }
 .baccarat-banker { color:#ff3030 !important; }
 
+
+/* New free-access page only: isolated styles; existing app screens remain unchanged. */
+.free-access-entry { border-color:#35577e; background:linear-gradient(110deg,#14263b,#0b111b); }
+.free-access-entry b { color:#fff; }
+.free-access-entry small { color:#b8c9df; }
+#free-access { color:#fff; }
+#free-access .free-access-heading { text-align:center; padding:8px 8px 20px; }
+#free-access .free-access-brand { color:#f0f5fd; font-size:29px; font-weight:900; letter-spacing:4px; }
+#free-access .free-access-brand span { color:#579bff; }
+#free-access .free-access-title { margin-top:15px; color:#fff; font-size:20px; font-weight:900; letter-spacing:.8px; }
+#free-access .free-access-duration { margin-top:7px; color:#75adf2; font-size:31px; font-weight:900; letter-spacing:1px; }
+#free-access .free-access-subtitle { margin-top:7px; color:#fff; font-size:10px; letter-spacing:1.8px; }
+#free-access .free-access-steps { padding:3px 17px; border:1px solid #263b56; border-radius:15px; background:linear-gradient(145deg,#101722,#0a0f17); }
+#free-access .free-access-step { display:flex; align-items:flex-start; gap:14px; padding:17px 0; border-bottom:1px solid #263447; }
+#free-access .free-access-step:last-child { border-bottom:0; }
+#free-access .free-access-number { flex:0 0 31px; color:#75adf2; font-size:20px; font-weight:900; line-height:1.35; }
+#free-access .free-access-copy { color:#fff; font-size:14px; font-weight:600; line-height:1.5; }
+#free-access .free-access-code { margin-top:10px; padding:12px; border:1px solid #35577e; border-radius:10px; background:#14263b; color:#82b8f5; text-align:center; font-size:23px; font-weight:900; letter-spacing:3px; }
+#free-access .free-access-admin { display:block; margin-top:16px; padding:15px 12px; border:1px solid #426f9f; border-radius:12px; background:linear-gradient(110deg,#244d79,#183653); color:#fff; text-align:center; text-decoration:none; font-size:13px; font-weight:900; letter-spacing:.45px; box-shadow:0 5px 16px rgba(47,111,177,.16); }
+#free-access .free-access-admin:active { transform:scale(.985); }
+#free-access .free-access-note { margin:13px 5px 8px; color:#fff; text-align:center; font-size:11px; line-height:1.5; }
+
 </style>
 </head>
 
@@ -537,8 +559,46 @@ body::before {
       <button class="home-game" onclick="showPage('profile')">
         <b>ПРОФИЛЬ</b><small>Ваш аккаунт</small>
       </button>
+      <button class="home-game free-access-entry" onclick="showPage('free-access')">
+        <b>БЕСПЛАТНЫЙ ДОСТУП</b><small>Получить доступ на 1 час</small>
+      </button>
     </div>
     <div class="home-footer">MATTE BLACK / BLUE EDITION</div>
+  </section>
+
+  <section class="page" id="free-access">
+    <button class="back-page-btn" onclick="goBack()">← НАЗАД</button>
+    <div class="free-access-heading">
+      <div class="free-access-brand">AI <span>BET</span></div>
+      <div class="free-access-title">БЕСПЛАТНЫЙ ДОСТУП</div>
+      <div class="free-access-duration">1 ЧАС</div>
+      <div class="free-access-subtitle">ВЫПОЛНИ ВСЕ 4 УСЛОВИЯ</div>
+    </div>
+
+    <div class="free-access-steps">
+      <div class="free-access-step">
+        <span class="free-access-number">01</span>
+        <span class="free-access-copy">Создай новый аккаунт на 1WIN</span>
+      </div>
+      <div class="free-access-step">
+        <span class="free-access-number">02</span>
+        <div class="free-access-copy">
+          <span>При регистрации укажи наш промокод</span>
+          <div class="free-access-code">DADDY7</div>
+        </div>
+      </div>
+      <div class="free-access-step">
+        <span class="free-access-number">03</span>
+        <span class="free-access-copy">Пополните свой игровой баланс от 1 500 ₽</span>
+      </div>
+      <div class="free-access-step">
+        <span class="free-access-number">04</span>
+        <span class="free-access-copy">Напиши администратору для проверки и получения доступа</span>
+      </div>
+    </div>
+
+    <a class="free-access-admin" href="https://t.me/nazar073" target="_blank" rel="noopener noreferrer">НАПИСАТЬ АДМИНИСТРАТОРУ</a>
+    <div class="free-access-note">После активации доступ действует 60 минут.</div>
   </section>
 
   <section class="page" id="matches">
