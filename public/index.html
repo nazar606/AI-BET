@@ -524,6 +524,38 @@ body::before {
 #free-access .free-access-admin:active { transform:scale(.985); }
 #free-access .free-access-note { margin:13px 5px 8px; color:#fff; text-align:center; font-size:11px; line-height:1.5; }
 
+
+/* ===== APPROVED CRASH SCREEN: matte black / blue ===== */
+#crash .crash-brand{text-align:center;margin:3px 0 2px;font-size:25px;font-weight:900;letter-spacing:4px;color:#edf4ff;text-shadow:0 0 16px rgba(65,133,216,.3)}
+#crash .crash-brand span{color:#579bff}
+#crash .crash-title{text-align:center;margin:0 0 14px;color:#91a9c8;font-size:10px;font-weight:900;letter-spacing:3px}
+#crash .crash-stage{height:310px;position:relative;overflow:hidden;border:1px solid #263f5e;border-radius:16px;background:radial-gradient(ellipse at 50% 70%,#15365b 0%,#0b1c34 48%,#060d19 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)}
+#crash .crash-stars{position:absolute;inset:0;pointer-events:none}
+#crash .crash-star{position:absolute;width:2px;height:2px;border-radius:50%;background:#d6edff;box-shadow:0 0 6px 2px #69aaff;animation:crash-twinkle var(--duration) ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes crash-twinkle{from{opacity:.12;transform:scale(.6)}to{opacity:1;transform:scale(1.9)}}
+#crash .crash-glow{position:absolute;width:210px;height:210px;border-radius:50%;background:#1679ff;filter:blur(85px);opacity:.2;transition:background .25s ease}
+#crash .crash-stage-status{position:absolute;top:17px;z-index:2;color:#8fb9e8;font-size:10px;font-weight:900;letter-spacing:2px;text-align:center}
+#crash .crash-value{position:relative;z-index:2;color:#f5f9ff;font-size:clamp(56px,13vw,82px);font-weight:900;letter-spacing:-4px;text-shadow:0 0 15px #268cff,0 0 45px #147cff;font-variant-numeric:tabular-nums}
+#crash .crash-stage-footer{position:absolute;z-index:2;bottom:16px;left:15px;right:15px;display:flex;justify-content:space-between;color:#91a9c5;font-size:10px;letter-spacing:1px}
+#crash .crash-controls{margin-top:12px;padding:14px;background:#101d30;border:1px solid #243b58;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+#crash .crash-connect,#crash .crash-start,#crash .crash-stop,#crash .crash-primary{width:100%;border-radius:10px;padding:15px;font-weight:900;font-size:12px;letter-spacing:1px;cursor:pointer;transition:filter .2s,transform .18s,background .2s}
+#crash .crash-connect{background:linear-gradient(180deg,#263f60,#172b44);border:1px solid #42648b;color:#f1f6ff}
+#crash .crash-connect.is-connected{background:linear-gradient(180deg,#155b49,#103d35);border-color:#267a62;color:#eafff6}
+#crash .crash-connect-status{text-align:center;margin:9px 0 12px;color:#8da7c5;font-size:11px}
+#crash .crash-connect-status.is-connected{color:#65d9ad}
+#crash .crash-start{background:linear-gradient(180deg,#268dff,#0756bd);border:1px solid #398de8;color:#fff;box-shadow:0 5px 16px rgba(47,111,177,.2)}
+#crash .crash-start.is-inactive{background:#414b59;border-color:#4b5665;color:#aab2bd;box-shadow:none}
+#crash .crash-stop{margin-top:9px;background:#243c59;border:1px solid #385878;color:#eaf3ff}
+#crash .crash-message{min-height:16px;margin-top:11px;text-align:center;color:#829bb9;font-size:11px}
+#crash .crash-modal-bg{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,7,17,.88)}
+#crash .crash-modal-bg[hidden],#crash [hidden]{display:none!important}
+#crash .crash-modal-box{width:100%;max-width:290px;padding:22px;border:1px solid #41648e;border-radius:15px;background:#14243a;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#crash .crash-warning-mark{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 12px;border:1px solid #e0ad55;border-radius:50%;color:#ffd27a;font-size:22px;font-weight:900}
+#crash .crash-modal-box b{font-size:13px;letter-spacing:.5px}
+#crash .crash-modal-box p{margin:10px 0 18px;color:#a9bdd5;font-size:12px;line-height:1.5}
+#crash .crash-primary{background:linear-gradient(180deg,#268dff,#0756bd);border:0;color:white}
+#crash button:active{transform:scale(.985)}
+
 </style>
 </head>
 
@@ -612,22 +644,31 @@ body::before {
 
   <section class="page" id="crash">
     <button class="back-page-btn" onclick="goBack()">← НАЗАД</button>
-    <div class="heading">🚀 CRASH</div>
+    <div class="crash-brand">AI <span>BET</span></div>
+    <div class="crash-title">CRASH</div>
 
-    <div class="panel">
-      <div style="text-align:center;padding:15px">
-        <div style="font-size:45px">🚀</div>
-        <div class="muted">Текущий коэффициент</div>
-        <div id="crash-value" style="font-size:43px;color:var(--orange);font-weight:900;margin:12px">1.00x</div>
-        <div id="crash-status" class="muted">Нажмите, чтобы начать раунд</div>
+    <div class="crash-stage" id="crash-stage">
+      <div class="crash-stars" id="crash-stars" aria-hidden="true"></div>
+      <div class="crash-glow" id="crash-glow"></div>
+      <div class="crash-stage-status" id="crash-status">ОЖИДАНИЕ ПОДКЛЮЧЕНИЯ</div>
+      <div class="crash-value" id="crash-value">1.00x</div>
+      <div class="crash-stage-footer"><span>AI BET CRASH</span><span id="crash-state">READY</span></div>
+      <div class="crash-modal-bg" id="crash-modal" role="dialog" aria-modal="true" aria-labelledby="crash-modal-title" hidden>
+        <div class="crash-modal-box">
+          <div class="crash-warning-mark">!</div>
+          <b id="crash-modal-title">СЕССИЯ НЕ ПОДКЛЮЧЕНА</b>
+          <p>Вы не подключили игровую сессию с 1WIN</p>
+          <button type="button" class="crash-primary" onclick="closeCrashModal()">ПОНЯТНО</button>
+        </div>
       </div>
-
-      <button class="main-btn" id="crash-button" onclick="startCrash()">ЗАПУСТИТЬ</button>
     </div>
 
-    <div class="panel">
-      <b>История раундов</b>
-      <div id="crash-history" class="muted" style="margin-top:12px">Пока нет раундов</div>
+    <div class="crash-controls">
+      <button type="button" id="crash-connect-button" class="crash-connect" onclick="toggleCrashSession()">ПОДКЛЮЧИТЬСЯ К 1WIN</button>
+      <div id="crash-connect-status" class="crash-connect-status">Игровая сессия не подключена</div>
+      <button type="button" id="crash-button" class="crash-start is-inactive" aria-disabled="true" onclick="startCrash()">НАЧАТЬ РАУНД</button>
+      <button type="button" id="crash-stop-button" class="crash-stop" onclick="stopCrashRound()" hidden>ЗАВЕРШИТЬ РАУНД</button>
+      <div id="crash-message" class="crash-message">Подключите игровую сессию</div>
     </div>
   </section>
 
@@ -800,9 +841,13 @@ const ACCESS_KEYS = {
 };
 
 let pendingGame = null;
-let crashTimer = null;
+let crashTimer = null; // requestAnimationFrame id for CRASH
 let crashRunning = false;
-let crashHistory = [];
+let crashHistory = []; // retained for compatibility; CRASH history UI is intentionally removed
+let crashSessionConnected = false;
+let crashCurrentValue = 1;
+let crashTargetValue = 2;
+let crashLastFrame = 0;
 
 function isValidGame(game) {
   return Object.prototype.hasOwnProperty.call(ACCESS_KEYS, game);
@@ -1056,50 +1101,133 @@ function escapeHTML(s) {
   }[c]));
 }
 
-// CRASH
+// CRASH — обновлённый экран и анимация. Подключение здесь является UI-переключателем,
+// оно не выполняет вход и не авторизует пользователя на внешней площадке.
+function initCrashStars() {
+  const stars = document.getElementById("crash-stars");
+  if (!stars || stars.dataset.ready === "true") return;
+  stars.dataset.ready = "true";
+  for (let i = 0; i < 85; i++) {
+    const star = document.createElement("i");
+    star.className = "crash-star";
+    star.style.left = (Math.random() * 100) + "%";
+    star.style.top = (Math.random() * 100) + "%";
+    star.style.setProperty("--duration", (1 + Math.random() * 3) + "s");
+    star.style.setProperty("--delay", (-Math.random() * 4) + "s");
+    stars.appendChild(star);
+  }
+}
+
+function closeCrashModal() {
+  const modal = document.getElementById("crash-modal");
+  if (modal) modal.hidden = true;
+}
+
+function updateCrashSessionUI() {
+  const connect = document.getElementById("crash-connect-button");
+  const connectStatus = document.getElementById("crash-connect-status");
+  const start = document.getElementById("crash-button");
+  const status = document.getElementById("crash-status");
+  const message = document.getElementById("crash-message");
+  if (!connect || !connectStatus || !start) return;
+
+  connect.textContent = crashSessionConnected ? "СЕССИЯ ПОДКЛЮЧЕНА" : "ПОДКЛЮЧИТЬСЯ К 1WIN";
+  connect.classList.toggle("is-connected", crashSessionConnected);
+  connectStatus.textContent = crashSessionConnected ? "Игровая сессия подключена" : "Игровая сессия не подключена";
+  connectStatus.classList.toggle("is-connected", crashSessionConnected);
+  start.classList.toggle("is-inactive", !crashSessionConnected);
+  start.setAttribute("aria-disabled", crashSessionConnected ? "false" : "true");
+
+  if (!crashRunning) {
+    status.textContent = crashSessionConnected ? "ГОТОВ К ИГРЕ" : "ОЖИДАНИЕ ПОДКЛЮЧЕНИЯ";
+    message.textContent = crashSessionConnected ? "Можно начинать раунд" : "Подключите игровую сессию";
+  }
+}
+
+function toggleCrashSession() {
+  crashSessionConnected = !crashSessionConnected;
+  if (!crashSessionConnected && crashRunning) finishCrashRound(false);
+  updateCrashSessionUI();
+}
+
+function finishCrashRound(crashed) {
+  crashRunning = false;
+  if (crashTimer !== null) cancelAnimationFrame(crashTimer);
+  crashTimer = null;
+  const value = document.getElementById("crash-value");
+  const status = document.getElementById("crash-status");
+  const state = document.getElementById("crash-state");
+  const message = document.getElementById("crash-message");
+  const glow = document.getElementById("crash-glow");
+  const start = document.getElementById("crash-button");
+  const stop = document.getElementById("crash-stop-button");
+  if (value) value.textContent = crashCurrentValue.toFixed(2) + "x";
+  if (status) status.textContent = crashed ? "РАУНД ЗАВЕРШЁН" : "РАУНД ОСТАНОВЛЕН";
+  if (state) state.textContent = crashed ? "CRASH" : "STOPPED";
+  if (message) message.textContent = crashed ? "CRASH на " + crashCurrentValue.toFixed(2) + "x" : "Раунд остановлен на " + crashCurrentValue.toFixed(2) + "x";
+  if (value) value.style.color = crashed ? "#ff5368" : "#f5f9ff";
+  if (glow) glow.style.background = crashed ? "#ff2445" : "#1679ff";
+  if (start) start.hidden = false;
+  if (stop) stop.hidden = true;
+  if (start) start.classList.toggle("is-inactive", !crashSessionConnected);
+  if (start) start.setAttribute("aria-disabled", crashSessionConnected ? "false" : "true");
+}
+
+function crashAnimationFrame(timestamp) {
+  if (!crashRunning) return;
+  if (!crashLastFrame) crashLastFrame = timestamp;
+  const delta = Math.min((timestamp - crashLastFrame) / 1000, 0.06);
+  crashLastFrame = timestamp;
+  crashCurrentValue *= Math.exp(0.31 * delta);
+  if (crashCurrentValue >= crashTargetValue) {
+    crashCurrentValue = crashTargetValue;
+    document.getElementById("crash-value").textContent = crashCurrentValue.toFixed(2) + "x";
+    finishCrashRound(true);
+    return;
+  }
+  document.getElementById("crash-value").textContent = crashCurrentValue.toFixed(2) + "x";
+  crashTimer = requestAnimationFrame(crashAnimationFrame);
+}
+
 function startCrash() {
   if (!hasAccess("crash")) {
     requestGame("crash");
     return;
   }
-
+  if (!crashSessionConnected) {
+    const modal = document.getElementById("crash-modal");
+    if (modal) modal.hidden = false;
+    return;
+  }
   if (crashRunning) return;
 
+  initCrashStars();
   crashRunning = true;
-
-  let current = 1;
-  const target = 1 + Math.random() * 8;
+  crashCurrentValue = 1;
+  crashTargetValue = 1.2 + Math.random() * 7.8;
+  crashLastFrame = 0;
 
   const value = document.getElementById("crash-value");
   const status = document.getElementById("crash-status");
-  const button = document.getElementById("crash-button");
+  const state = document.getElementById("crash-state");
+  const message = document.getElementById("crash-message");
+  const glow = document.getElementById("crash-glow");
+  const start = document.getElementById("crash-button");
+  const stop = document.getElementById("crash-stop-button");
 
-  button.disabled = true;
-  button.textContent = "РАУНД ИДЁТ";
-  status.textContent = "Идёт игровой раунд...";
+  value.textContent = "1.00x";
+  value.style.color = "#f5f9ff";
+  glow.style.background = "#1679ff";
+  status.textContent = "КОЭФФИЦИЕНТ РАСТЁТ";
+  state.textContent = "RUNNING";
+  message.textContent = "Раунд идёт…";
+  start.hidden = true;
+  stop.hidden = false;
+  crashTimer = requestAnimationFrame(crashAnimationFrame);
+}
 
-  crashTimer = setInterval(() => {
-    current += 0.025 + current * 0.009;
-    value.textContent = current.toFixed(2) + "x";
-
-    if (current >= target) {
-      clearInterval(crashTimer);
-      crashRunning = false;
-
-      button.disabled = false;
-      button.textContent = "ЗАПУСТИТЬ СНОВА";
-      value.textContent = target.toFixed(2) + "x";
-      status.textContent = "Раунд завершён";
-
-      crashHistory.unshift(target.toFixed(2) + "x");
-      crashHistory = crashHistory.slice(0, 8);
-
-      document.getElementById("crash-history").innerHTML =
-        crashHistory.map(x =>
-          `<span style="display:inline-block;padding:7px;margin:3px;background:#292929;color:var(--orange);border-radius:8px">${x}</span>`
-        ).join("");
-    }
-  }, 50);
+function stopCrashRound() {
+  if (crashRunning) finishCrashRound(false);
 }
 
 // Загрузка матчей
@@ -1256,6 +1384,8 @@ function calculateBaccarat() {
 }
 
 // Первоначальная загрузка
+initCrashStars();
+updateCrashSessionUI();
 loadMatches();
 updateProfile();
 renderSlotHistory();
