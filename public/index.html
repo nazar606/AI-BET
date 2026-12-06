@@ -556,6 +556,220 @@ body::before {
 #crash .crash-primary{background:linear-gradient(180deg,#268dff,#0756bd);border:0;color:white}
 #crash button:active{transform:scale(.985)}
 
+
+
+/* ===== APPROVED SLOTS AI 3D MACHINE ===== */
+#slots .slots-game-header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+#slots .slots-game-header .back-page-btn{margin:0;padding:9px 11px;}
+#slots .slots-header-brand,#slots .slots-header-name{color:#8095b2;font-size:10px;letter-spacing:2px;white-space:nowrap;}
+#slots .game-heading{color:#f0f5fd;text-align:center;}
+#slots .game-subheading{color:#7189a8;text-align:center;}
+#slots .timer{color:#f5f9ff;text-align:center;}
+#slots .timer-label{text-align:center;}
+#slots .status{width:100%;}
+#slots .activate{display:block;margin:0 auto;}
+#slots .game-note{text-align:center;}
+#slots .machine-wrap{max-width:100%;}
+#slots .slot-modal-backdrop{z-index:100;}
+@media(max-width:480px){#slots .machine-wrap{height:330px;transform:scale(.94)}#slots .game-heading{font-size:21px}#slots .slot-modal{padding:19px}}
+
+/* ИГРА */
+#slots .game-header{width:min(650px,100%);display:flex;justify-content:space-between;align-items:center;color:#8095b2;font-size:11px;letter-spacing:3px}
+#slots .back{background:none;border:0;color:#9eb6d5;font-size:13px}
+#slots .game-heading{font-size:24px;letter-spacing:5px;font-weight:900;margin-top:35px}
+#slots .game-subheading{font-size:10px;letter-spacing:3px;color:#637c9d;margin-top:9px}
+
+/* 3D АВТОМАТ */
+#slots .machine-wrap{
+ width:min(390px,94vw);height:350px;
+ display:flex;align-items:center;justify-content:center;
+ perspective:1100px;position:relative;margin:12px auto 0;
+}
+#slots .machine-glow{
+ position:absolute;width:300px;height:260px;border-radius:50%;
+ background:#0879ef;filter:blur(85px);opacity:.25;
+ animation:glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow{from{opacity:.13;transform:scale(.85)}to{opacity:.35;transform:scale(1.12)}}
+#slots .machine{
+ width:270px;height:290px;position:relative;
+ transform-style:preserve-3d;
+ animation:levitate 4s ease-in-out infinite;
+}
+@keyframes levitate{
+0%,100%{transform:translateY(0) rotateY(-9deg) rotateX(3deg)}
+50%{transform:translateY(-13px) rotateY(5deg) rotateX(-2deg)}
+}
+#slots .machine-body{
+ position:absolute;inset:10px 7px 18px;
+ border-radius:27px 27px 23px 23px;
+ background:linear-gradient(100deg,#111b27 0%,#8795a3 10%,#253443 19%,#101923 38%,#506174 53%,#121d29 72%,#718294 88%,#101823 100%);
+ border:2px solid #778da3;
+ box-shadow:inset 4px 0 12px #d5e5f544,inset -7px 0 15px #000,0 24px 50px #000,0 0 28px #1378d955;
+}
+#slots .machine-top{
+ position:absolute;z-index:4;top:0;left:28px;width:214px;height:35px;
+ border-radius:50% 50% 8px 8px;
+ background:linear-gradient(90deg,#1c2a38,#b2bdc7 25%,#354657 50%,#a5b3c0 75%,#111b27);
+ border:2px solid #8a9cac;box-shadow:0 0 18px #2389ef66;
+}
+#slots .machine-top:after{content:"";position:absolute;left:15%;right:15%;bottom:4px;height:3px;background:#5eb6ff;box-shadow:0 0 12px #269aff}
+#slots .brand-plate{
+ position:absolute;top:43px;left:50%;transform:translateX(-50%);
+ width:145px;text-align:center;font-size:11px;font-weight:900;
+ letter-spacing:4px;color:#d8eaff;text-shadow:0 0 10px #3199ff;
+}
+#slots .reel-window{
+ position:absolute;top:76px;left:50%;transform:translateX(-50%);
+ width:210px;height:126px;padding:8px;
+ display:flex;gap:5px;overflow:hidden;
+ border:4px solid #8396a8;border-radius:12px;
+ background:linear-gradient(180deg,#02050a,#111d2a 50%,#02050a);
+ box-shadow:inset 0 0 22px #000,0 0 15px #2997ff55;
+}
+#slots .reel-window:before,#slots .reel-window:after{
+ content:"";position:absolute;left:0;right:0;height:22px;z-index:3;pointer-events:none;
+}
+#slots .reel-window:before{top:0;background:linear-gradient(#050a12,transparent)}
+#slots .reel-window:after{bottom:0;background:linear-gradient(transparent,#050a12)}
+#slots .reel{
+ flex:1;min-width:0;height:100%;position:relative;overflow:hidden;
+ border-left:1px solid #40556a;border-right:1px solid #40556a;
+ background:linear-gradient(90deg,#111a26,#26384b,#111a26);
+}
+#slots .reel-strip{
+ position:absolute;top:0;left:0;width:100%;
+ display:flex;flex-direction:column;align-items:center;
+}
+#slots .symbol{
+ width:100%;height:53px;display:flex;align-items:center;justify-content:center;
+ font-size:34px;font-weight:900;flex-shrink:0;
+ color:#f6f9ff;text-shadow:0 0 10px #5bb4ff,0 2px 3px #000;
+}
+#slots .symbol.seven{color:#ffdc6b;text-shadow:0 0 12px #ff9f20,0 2px 3px #000;font-size:39px}
+#slots .symbol.cherry{filter:drop-shadow(0 0 6px #ff294c)}
+#slots .symbol.diamond{color:#74d7ff;text-shadow:0 0 13px #299dff}
+#slots .machine-controls{
+ position:absolute;top:215px;left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;justify-content:center;gap:12px;
+}
+#slots .control-light{width:9px;height:9px;border-radius:50%;background:#1688e9;box-shadow:0 0 12px #269cff}
+#slots .control-panel{
+ width:120px;height:24px;border-radius:5px;
+ background:linear-gradient(90deg,#111c29,#74879a,#172433);
+ border:1px solid #8295a8;box-shadow:inset 0 0 7px #000;
+}
+#slots .machine-side-light{
+ position:absolute;top:80px;left:10px;width:4px;height:120px;
+ background:linear-gradient(transparent,#48aaff,#d8f1ff,#2388ed,transparent);
+ box-shadow:0 0 12px #299bff;
+}
+#slots .machine-side-light.right{left:auto;right:10px}
+#slots .machine-bottom{
+ position:absolute;bottom:0;left:25px;width:216px;height:30px;
+ border-radius:8px 8px 22px 22px;
+ background:linear-gradient(90deg,#111b27,#a1afbc 22%,#293a4c 50%,#9baab8 78%,#111b27);
+ border:2px solid #8195a8;box-shadow:0 8px 20px #000,0 0 15px #167cda55;
+}
+#slots .machine-bottom:after{content:"";position:absolute;left:20%;right:20%;top:6px;height:3px;background:#58b5ff;box-shadow:0 0 12px #258dff}
+#slots .machine-foot{
+ position:absolute;bottom:0;left:44px;width:180px;height:12px;
+ border-radius:50%;background:#000;filter:blur(8px);opacity:.7;transform:translateY(15px);
+}
+
+/* ВРАЩЕНИЕ БАРАБАНОВ */
+#slots .reel-strip.spinning{animation:reelSpin .48s linear infinite}
+#slots #reel2.spinning{animation-duration:.56s}
+#slots #reel3.spinning{animation-duration:.64s}
+@keyframes reelSpin{
+from{transform:translateY(0)}
+to{transform:translateY(-424px)}
+}
+
+/* ВЫБОР СЛОТА */
+#slots .slot-select-area{
+ width:min(350px,100%);
+ margin:0 auto 13px;
+}
+#slots .selected-slot{
+ color:#8199b7;
+ font-size:11px;
+ letter-spacing:1px;
+ text-align:center;
+ min-height:17px;
+ margin-bottom:9px;
+}
+#slots .select-game-btn{
+ width:100%;padding:15px;border-radius:10px;
+ color:#dceaff;font-weight:800;letter-spacing:1.5px;
+ background:linear-gradient(110deg,#111e2e,#172c43);
+ border:1px solid #315779;
+ box-shadow:0 0 17px #1265a522;
+}
+#slots .select-game-btn:hover{border-color:#56aaff}
+
+/* ОКНО СО СПИСКОМ */
+#slots .slot-modal-backdrop{
+ display:none;position:fixed;inset:0;z-index:20;
+ align-items:center;justify-content:center;padding:18px;
+ background:#02050bd9;backdrop-filter:blur(9px);
+}
+#slots .slot-modal-backdrop.open{display:flex}
+#slots .slot-modal{
+ width:min(430px,100%);max-height:85vh;overflow:auto;
+ padding:23px;border:1px solid #315779;border-radius:18px;
+ background:linear-gradient(145deg,#111e2e,#070c14);
+ box-shadow:0 0 55px #1266bb38;
+}
+#slots .slot-modal h2{
+ text-align:center;font-size:17px;letter-spacing:2px;
+ margin:3px 0 7px;
+}
+#slots .slot-modal-sub{
+ color:#7189a8;text-align:center;font-size:11px;
+ margin-bottom:20px;
+}
+#slots .slot-list{display:flex;flex-direction:column;gap:9px}
+#slots .slot-option{
+ width:100%;text-align:left;padding:14px 15px;
+ border-radius:10px;border:1px solid #263d55;
+ color:#dceaff;background:linear-gradient(100deg,#101a27,#0b121d);
+ display:flex;align-items:center;justify-content:space-between;
+ font-size:13px;font-weight:700;transition:.18s;
+}
+#slots .slot-option:hover{border-color:#398fe8}
+#slots .slot-option.selected{
+ border-color:#4ca6ff;
+ background:linear-gradient(100deg,#14345a,#102239);
+ box-shadow:inset 0 0 16px #1677c522,0 0 12px #1677c522;
+}
+#slots .slot-option .check{color:#65b5ff;font-size:17px;opacity:0}
+#slots .slot-option.selected .check{opacity:1}
+#slots .slot-modal-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+#slots .confirm-slot{
+ width:100%;padding:15px;border:1px solid #398fe8;border-radius:10px;
+ color:#fff;font-weight:900;letter-spacing:1px;
+ background:linear-gradient(100deg,#14539a,#237ed5);
+ box-shadow:0 0 20px #1477d733;
+}
+#slots .confirm-slot:disabled{opacity:.35;cursor:not-allowed}
+#slots .cancel-slot{
+ border:0;background:transparent;color:#7e94af;
+ padding:11px;font-size:12px;
+}
+
+#slots .timer{font-size:49px;font-weight:900;letter-spacing:5px;margin:0;text-shadow:0 0 22px #288eff;font-variant-numeric:tabular-nums}
+#slots .timer-label{font-size:10px;color:#7189a8;letter-spacing:4px;margin-top:8px}
+#slots .status{min-height:20px;margin:22px 0 15px;font-size:12px;letter-spacing:2px;color:#8abfff;text-align:center}
+#slots .activate{
+ width:min(350px,100%);padding:18px;border-radius:11px;
+ border:1px solid #398fe8;color:white;font-weight:900;letter-spacing:2px;
+ background:linear-gradient(100deg,#124d8b,#217bd0);
+ box-shadow:0 0 25px #147de955;transition:.2s;
+}
+#slots .activate:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.7)}
+#slots .game-note{margin-top:22px;color:#465c77;font-size:10px;letter-spacing:2px}
+
 </style>
 </head>
 
@@ -673,41 +887,69 @@ body::before {
   </section>
 
   <section class="page" id="slots">
-    <button class="back-page-btn" onclick="goBack()">← НАЗАД</button>
-    <div class="heading">🎰 SLOTS AI</div>
-
-    <div class="panel">
-      <label>Выбранный слот</label>
-      <select id="slot-game">
-        <option>Sweet Bonanza</option>
-        <option>Gates of Olympus</option>
-        <option>Starlight Princess</option>
-        <option>Sugar Rush</option>
-        <option>The Dog House</option>
-        <option>Big Bass Bonanza</option>
-        <option>Fruit Party</option>
-        <option>Wanted Dead or a Wild</option>
-      </select>
-
-      <label>Номинал ставки</label>
-      <select id="slot-bet">
-        <option value="40">40 ₽</option>
-        <option value="60">60 ₽</option>
-        <option value="80">80 ₽</option>
-        <option value="100">100 ₽</option>
-        <option value="200">200 ₽</option>
-        <option value="300">300 ₽</option>
-        <option value="500">500 ₽</option>
-        <option value="1000">1 000 ₽</option>
-      </select>
-
-      <button class="main-btn" onclick="generateSlotSignal()">СФОРМИРОВАТЬ РЕКОМЕНДАЦИЮ</button>
-      <div id="slot-result"></div>
+    <div class="slots-game-header">
+      <button class="back-page-btn" onclick="goBack()">← НАЗАД</button>
+      <span class="slots-header-brand">AI BET</span>
+      <span class="slots-header-name">SLOTS AI</span>
     </div>
 
-    <div class="panel">
-      <b>📜 История рекомендаций</b>
-      <div id="slot-history" class="history-empty">История пока пуста</div>
+    <div class="game-heading">SLOTS AI</div>
+    <div class="game-subheading">NEXT GENERATION GAMING</div>
+
+    <div class="machine-wrap">
+      <div class="machine-glow"></div>
+      <div class="machine">
+        <div class="machine-top"></div>
+        <div class="machine-body">
+          <div class="brand-plate">AI BET</div>
+          <div class="machine-side-light"></div>
+          <div class="machine-side-light right"></div>
+          <div class="reel-window">
+            <div class="reel"><div class="reel-strip" id="reel1"></div></div>
+            <div class="reel"><div class="reel-strip" id="reel2"></div></div>
+            <div class="reel"><div class="reel-strip" id="reel3"></div></div>
+          </div>
+          <div class="machine-controls">
+            <div class="control-light"></div>
+            <div class="control-panel"></div>
+            <div class="control-light"></div>
+          </div>
+        </div>
+        <div class="machine-bottom"></div>
+        <div class="machine-foot"></div>
+      </div>
+    </div>
+
+    <div class="slot-select-area">
+      <div class="selected-slot" id="selectedSlotText">ИГРА НЕ ВЫБРАНА</div>
+      <button class="select-game-btn" id="selectGameBtn" onclick="openSlotSelector()">ВЫБРАТЬ ИГРУ</button>
+    </div>
+
+    <div class="timer" id="timer">00:59</div>
+    <div class="timer-label">ВРЕМЯ АКТИВАЦИИ</div>
+    <div class="status" id="status">ВЫБЕРИТЕ ИГРУ ДЛЯ ПРОДОЛЖЕНИЯ</div>
+    <button class="activate" id="activate" onclick="activateGame()" disabled>АКТИВИРОВАТЬ ИГРУ</button>
+    <div class="game-note">AI BET • SLOTS AI</div>
+
+    <div class="slot-modal-backdrop" id="slotModalBackdrop" onclick="backdropClose(event)">
+      <div class="slot-modal">
+        <h2>ВЫБЕРИТЕ СЛОТ</h2>
+        <div class="slot-modal-sub">Выберите игру из списка и подтвердите</div>
+        <div class="slot-list" id="slotList">
+          <button class="slot-option" data-slot="Sweet Bonanza" onclick="selectSlot(this)"><span>Sweet Bonanza</span><span class="check">✓</span></button>
+          <button class="slot-option" data-slot="Gates of Olympus" onclick="selectSlot(this)"><span>Gates of Olympus</span><span class="check">✓</span></button>
+          <button class="slot-option" data-slot="Starlight Princess" onclick="selectSlot(this)"><span>Starlight Princess</span><span class="check">✓</span></button>
+          <button class="slot-option" data-slot="Sugar Rush" onclick="selectSlot(this)"><span>Sugar Rush</span><span class="check">✓</span></button>
+          <button class="slot-option" data-slot="The Dog House" onclick="selectSlot(this)"><span>The Dog House</span><span class="check">✓</span></button>
+          <button class="slot-option" data-slot="Big Bass Bonanza" onclick="selectSlot(this)"><span>Big Bass Bonanza</span><span class="check">✓</span></button>
+          <button class="slot-option" data-slot="Fruit Party" onclick="selectSlot(this)"><span>Fruit Party</span><span class="check">✓</span></button>
+          <button class="slot-option" data-slot="Wanted Dead or a Wild" onclick="selectSlot(this)"><span>Wanted Dead or a Wild</span><span class="check">✓</span></button>
+        </div>
+        <div class="slot-modal-actions">
+          <button class="confirm-slot" id="confirmSlotBtn" onclick="confirmSlot()" disabled>ПОДТВЕРДИТЬ ВЫБОР</button>
+          <button class="cancel-slot" onclick="closeSlotSelector()">ОТМЕНА</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -917,7 +1159,7 @@ function showPage(page, remember = true) {
   });
 
   if (page === "profile") updateProfile();
-  if (page === "slots") renderSlotHistory();
+  if (page === "slots") initSlotsGame();
 }
 
 // Покупка конкретного режима
@@ -1007,87 +1249,176 @@ function updateProfile() {
     hasAccess("slots") ? "Активирован" : "Закрыт";
 }
 
-// Рекомендации SLOTS AI
-function generateSlotSignal() {
-  if (!hasAccess("slots")) {
-    requestGame("slots");
-    return;
-  }
+// ===== SLOTS AI: 3D автомат, выбор игры и таймер вращения =====
+const slotsSymbols = [
+  {html:"🍒",cls:"cherry"}, {html:"7",cls:"seven"},
+  {html:"♦",cls:"diamond"}, {html:"🍋",cls:""},
+  {html:"🍇",cls:"cherry"}, {html:"7",cls:"seven"},
+  {html:"🍒",cls:"cherry"}, {html:"BAR",cls:"diamond"}
+];
+let slotsInitialized = false;
+let pendingSlot = "";
+let selectedSlot = "";
+let slotsRemaining = 59;
+let slotsInterval = null;
+let slotsStopTimeout = null;
+let slotsSpinning = false;
 
-  const game = document.getElementById("slot-game").value;
-  const bet = Number(document.getElementById("slot-bet").value);
-
-  const spins = Math.floor(Math.random() * 25) + 10;
-  const total = spins * bet;
-
-  document.getElementById("slot-result").innerHTML = `
-    <div class="result">
-      <div class="muted" style="text-align:center">РЕКОМЕНДАЦИЯ</div>
-      <strong>${spins} прокрутов</strong>
-      <div class="result-row">
-        <span>Слот</span>
-        <b>${escapeHTML(game)}</b>
-      </div>
-      <div class="result-row">
-        <span>Номинал</span>
-        <b>${bet} ₽</b>
-      </div>
-      <div class="result-row">
-        <span>Количество прокрутов</span>
-        <b>${spins}</b>
-      </div>
-      <div class="result-row">
-        <span>Общая сумма</span>
-        <b>${total.toLocaleString("ru-RU")} ₽</b>
-      </div>
-    </div>
-  `;
-
-  const history = JSON.parse(
-    localStorage.getItem("aibet_slot_history") || "[]"
-  );
-
-  history.unshift({
-    game,
-    bet,
-    spins,
-    total,
-    date: new Date().toLocaleString("ru-RU")
+function initSlotsGame() {
+  if (slotsInitialized) return;
+  const ids = ["reel1", "reel2", "reel3"];
+  if (!document.getElementById(ids[0])) return;
+  ids.forEach((id,index) => {
+    const el = document.getElementById(id);
+    el.innerHTML = "";
+    for (let i=0; i<24; i++) {
+      const sym = slotsSymbols[(i + index*2) % slotsSymbols.length];
+      const item = document.createElement("div");
+      item.className = "symbol " + sym.cls;
+      item.textContent = sym.html;
+      el.appendChild(item);
+    }
   });
-
-  localStorage.setItem(
-    "aibet_slot_history",
-    JSON.stringify(history.slice(0, 20))
-  );
-
-  renderSlotHistory();
+  slotsInitialized = true;
 }
 
-// История слотов
-function renderSlotHistory() {
-  const history = JSON.parse(
-    localStorage.getItem("aibet_slot_history") || "[]"
-  );
+function openSlotSelector() {
+  if (slotsSpinning) return;
+  pendingSlot = selectedSlot;
+  document.querySelectorAll("#slots .slot-option").forEach(option => {
+    option.classList.toggle("selected", option.dataset.slot === pendingSlot);
+  });
+  document.getElementById("confirmSlotBtn").disabled = !pendingSlot;
+  document.getElementById("slotModalBackdrop").classList.add("open");
+}
 
-  const el = document.getElementById("slot-history");
+function selectSlot(button) {
+  pendingSlot = button.dataset.slot;
+  document.querySelectorAll("#slots .slot-option").forEach(option => {
+    option.classList.toggle("selected", option === button);
+  });
+  document.getElementById("confirmSlotBtn").disabled = false;
+}
 
-  if (!history.length) {
-    el.innerHTML = '<div class="history-empty">История пока пуста</div>';
-    return;
-  }
+function confirmSlot() {
+  if (!pendingSlot || slotsSpinning) return;
+  selectedSlot = pendingSlot;
+  document.getElementById("selectedSlotText").textContent = "ВЫБРАНО: " + selectedSlot.toUpperCase();
+  document.getElementById("selectGameBtn").textContent = "ИЗМЕНИТЬ ИГРУ";
+  document.getElementById("activate").disabled = false;
+  const status = document.getElementById("status");
+  status.textContent = "ИГРА ВЫБРАНА — МОЖНО АКТИВИРОВАТЬ";
+  status.style.color = "#8ccaff";
+  closeSlotSelector();
+}
 
-  el.innerHTML = history.map(x => `
-    <div class="result-row">
-      <div>
-        <b>${escapeHTML(x.game)}</b>
-        <div class="muted">${escapeHTML(x.date)}</div>
-      </div>
-      <div style="text-align:right">
-        <b>${x.spins} прокрутов</b>
-        <div class="muted">${Number(x.total).toLocaleString("ru-RU")} ₽</div>
-      </div>
-    </div>
-  `).join("");
+function closeSlotSelector() {
+  const modal = document.getElementById("slotModalBackdrop");
+  if (modal) modal.classList.remove("open");
+}
+
+function backdropClose(event) {
+  if (event.target && event.target.id === "slotModalBackdrop") closeSlotSelector();
+}
+
+function updateSlotsTimer() {
+  const m = String(Math.floor(slotsRemaining / 60)).padStart(2,"0");
+  const sec = String(slotsRemaining % 60).padStart(2,"0");
+  document.getElementById("timer").textContent = m + ":" + sec;
+}
+
+// Анимации запускаются через Web Animations API — это надёжнее CSS-класса
+// и гарантирует повторный старт барабанов при каждой новой активации.
+let slotsReelAnimations = [];
+
+function spinReels() {
+  initSlotsGame();
+  slotsReelAnimations.forEach(animation => animation.cancel());
+  slotsReelAnimations = [];
+
+  ["reel1", "reel2", "reel3"].forEach((id, index) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    el.classList.remove("spinning");
+    el.style.animation = "none";
+    el.style.transition = "none";
+    el.style.transform = "translateY(0px)";
+    void el.offsetHeight;
+
+    const animation = el.animate(
+      [
+        { transform: "translateY(0px)" },
+        { transform: "translateY(-424px)" }
+      ],
+      {
+        duration: 480 + index * 80,
+        iterations: Infinity,
+        easing: "linear"
+      }
+    );
+    slotsReelAnimations.push(animation);
+  });
+}
+
+function stopReels() {
+  ["reel1", "reel2", "reel3"].forEach((id, index) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const matrix = new DOMMatrix(getComputedStyle(el).transform);
+    const currentY = matrix.m42;
+    const animation = slotsReelAnimations[index];
+    if (animation) animation.cancel();
+
+    el.style.animation = "none";
+    el.style.transition = "none";
+    el.style.transform = "translateY(" + currentY + "px)";
+    void el.offsetHeight;
+
+    const targetY = -((index + 1) * 53 + 424);
+    el.style.transition = "transform 3.2s cubic-bezier(.08,.72,.15,1)";
+    el.style.transform = "translateY(" + targetY + "px)";
+  });
+  slotsReelAnimations = [];
+}
+
+function activateGame() {
+  if (slotsSpinning || !selectedSlot) return;
+  initSlotsGame();
+  slotsSpinning = true;
+  slotsRemaining = 59;
+  updateSlotsTimer();
+
+  const button = document.getElementById("activate");
+  const selectButton = document.getElementById("selectGameBtn");
+  const status = document.getElementById("status");
+  button.disabled = true;
+  selectButton.disabled = true;
+  status.textContent = "БОНУСНАЯ ИГРА АКТИВИРОВАНА";
+  status.style.color = "#8ccaff";
+  spinReels();
+
+  if (slotsInterval !== null) clearInterval(slotsInterval);
+  if (slotsStopTimeout !== null) clearTimeout(slotsStopTimeout);
+  const startedAt = Date.now();
+  slotsInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+    slotsRemaining = Math.max(0, 59 - elapsed);
+    updateSlotsTimer();
+    if (slotsRemaining <= 0) {
+      clearInterval(slotsInterval);
+      slotsInterval = null;
+      stopReels();
+      slotsStopTimeout = setTimeout(() => {
+        slotsSpinning = false;
+        button.disabled = false;
+        selectButton.disabled = false;
+        status.textContent = "СИСТЕМА ГОТОВА К АКТИВАЦИИ";
+        slotsStopTimeout = null;
+      }, 3300);
+    }
+  }, 100);
 }
 
 // Защита вывода текста
@@ -1388,7 +1719,7 @@ initCrashStars();
 updateCrashSessionUI();
 loadMatches();
 updateProfile();
-renderSlotHistory();
+initSlotsGame();
 // AI BET intro and rotating main-menu phrases. Existing game/payment logic is untouched.
 (function initAIBetShell() {
   const splash = document.getElementById('aibet-splash');
