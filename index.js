@@ -361,7 +361,7 @@ app.post("/telegram-webhook", async (req, res) => {
 
 async function start() {
   try {
-    app.listen(port, async () => {
+    app.listen(port, "0.0.0.0", async () => {
       console.log(
         `AI BET server listening on port ${port}`
       );
