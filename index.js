@@ -14,7 +14,7 @@ const webhookSecret =
   crypto.createHash("sha256").update(token || "AI-BET").digest("hex").slice(0, 32);
 
 const webhookUrl = publicUrl
-  ? `${publicUrl.replace(/\\/+$/, "")}/telegram-webhook`
+  ? `${publicUrl.replace(/\/+$/, "")}/telegram-webhook`
   : "";
 const port = process.env.PORT || 3000;
 
