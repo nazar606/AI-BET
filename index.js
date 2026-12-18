@@ -7,9 +7,15 @@ import { Bot } from "grammy";
 const token = process.env.BOT_TOKEN;
 const publicUrl = process.env.RENDER_EXTERNAL_URL;
 const openaiKey = process.env.OPENAI_API_KEY;
+// A stable fallback prevents different Render instances/restarts from
+// validating Telegram requests with different random secrets.
 const webhookSecret =
   process.env.WEBHOOK_SECRET ||
-  crypto.randomBytes(24).toString("hex");
+  crypto.createHash("sha256").update(token || "AI-BET").digest("hex").slice(0, 32);
+
+const webhookUrl = publicUrl
+  ? `${publicUrl.replace(/\\/+$/, "")}/telegram-webhook`
+  : "";
 const port = process.env.PORT || 3000;
 
 if (!token || !publicUrl) {
@@ -319,16 +325,28 @@ app.get("/health", (req, res) => {
 // ==================================
 
 app.post("/telegram-webhook", async (req, res) => {
+  const update = req.body || {};
+  const updateId = update.update_id ?? "unknown";
+  const updateType = update.message?.text
+    ? `message: ${update.message.text.slice(0, 80)}`
+    : update.callback_query
+      ? "callback_query"
+      : "other update";
+
+  console.log(`Telegram webhook received update ${updateId} (${updateType})`);
+
   const receivedSecret = req.get(
     "X-Telegram-Bot-Api-Secret-Token"
   );
 
   if (receivedSecret !== webhookSecret) {
+    console.error("Telegram webhook rejected: secret token mismatch.");
     return res.sendStatus(403);
   }
 
   try {
-    await bot.handleUpdate(req.body);
+    await bot.handleUpdate(update);
+    console.log(`Telegram update ${updateId} processed successfully.`);
     res.sendStatus(200);
 
   } catch (error) {
@@ -350,14 +368,22 @@ async function start() {
 
       try {
         await bot.api.setWebhook(
-          `${publicUrl}/telegram-webhook`,
+          webhookUrl,
           {
             secret_token: webhookSecret,
-            drop_pending_updates: true
+            drop_pending_updates: false
           }
         );
 
-        console.log("Telegram webhook configured.");
+        console.log("Telegram webhook configured:", webhookUrl);
+
+        const webhookInfo = await bot.api.getWebhookInfo();
+        console.log("Telegram webhook status:", JSON.stringify({
+          url: webhookInfo.url,
+          pending_update_count: webhookInfo.pending_update_count,
+          last_error_date: webhookInfo.last_error_date,
+          last_error_message: webhookInfo.last_error_message
+        }));
 
       } catch (error) {
         console.error(
