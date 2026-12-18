@@ -39,21 +39,71 @@ app.use(express.static("public"));
 // СПОРТИВНЫЕ СОБЫТИЯ
 // ==================================
 
+// Кэш защищает бесплатный SportsDB API от повторных запросов.
+const sportsCache = new Map();
+const sportsRequests = new Map();
+const SPORTS_CACHE_TTL = 10 * 60 * 1000;
+const SPORTS_STALE_TTL = 6 * 60 * 60 * 1000;
+
 async function getSportsEvents() {
   const date = new Date().toISOString().slice(0, 10);
+  const cached = sportsCache.get(date);
+  const now = Date.now();
 
-  const url =
-    `https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=${date}`;
-
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error("Sports API unavailable: " + response.status);
+  if (cached && now - cached.savedAt < SPORTS_CACHE_TTL) {
+    return cached.events;
   }
 
-  const data = await response.json();
+  // Несколько одновременных запросов используют один вызов API.
+  if (sportsRequests.has(date)) {
+    return sportsRequests.get(date);
+  }
 
-  return data.events || [];
+  const request = (async () => {
+    const url =
+      `https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=${date}`;
+
+    try {
+      let response;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        response = await fetch(url, {
+          headers: { "Accept": "application/json" },
+          signal: AbortSignal.timeout(10000)
+        });
+
+        if (response.status !== 429 || attempt === 1) break;
+
+        const retryAfter = Number(response.headers.get("retry-after"));
+        const waitMs = Number.isFinite(retryAfter)
+          ? Math.min(Math.max(retryAfter * 1000, 1000), 5000)
+          : 2000;
+        await new Promise(resolve => setTimeout(resolve, waitMs));
+      }
+
+      if (!response.ok) {
+        throw new Error("Sports API unavailable: " + response.status);
+      }
+
+      const data = await response.json();
+      const events = Array.isArray(data.events) ? data.events : [];
+
+      sportsCache.set(date, { events, savedAt: Date.now() });
+      return events;
+    } catch (error) {
+      // При временном лимите API показываем последний успешный список,
+      // а не ломаем весь экран матчей.
+      if (cached && now - cached.savedAt < SPORTS_STALE_TTL) {
+        console.warn("Sports API unavailable; using cached events:", error.message);
+        return cached.events;
+      }
+      throw error;
+    } finally {
+      sportsRequests.delete(date);
+    }
+  })();
+
+  sportsRequests.set(date, request);
+  return request;
 }
 
 // ==================================
